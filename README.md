@@ -49,7 +49,7 @@ BASE_PATH=/arcade npm run build
 BASE_PATH=/arcade npm run preview
 ```
 
-GitHub Pages uses `.github/workflows/deploy.yml` and `build/`, with the Pages source set to **GitHub Actions**. Deployment target: <https://junli-gong.github.io/arcade/>. Project 2 deployment is pending. Project 1 is available in the local `project1` tag and the `../../project1` folder.
+GitHub Pages uses `.github/workflows/deploy.yml` and `build/`, with the Pages source set to **GitHub Actions**. Live site: <https://junli-gong.github.io/arcade/>. Project 1 is preserved in the `project1` tag.
 
 ## Package and credits
 
