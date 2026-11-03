@@ -1,0 +1,28 @@
+:root {
+  --board-background: #adc3b2;
+  --board-empty: #c5d5c7;
+  --tile-2: #edf4ec;
+  --tile-4: #dce9d8;
+  --tile-8: #c9dfc4;
+  --tile-16: #b3d0ae;
+  --tile-32: #9bc097;
+  --tile-64: #82af7e;
+  --tile-128: #33734c;
+  --tile-256: #2c6644;
+  --tile-512: #25593c;
+  --tile-1024: #1f4d35;
+  --tile-2048: #17412e;
+  --tile-super: #103524;
+  --tile-ink-2: var(--color-ink);
+  --tile-ink-4: var(--color-ink);
+  --tile-ink-8: var(--color-ink);
+  --tile-ink-16: var(--color-ink);
+  --tile-ink-32: var(--color-ink);
+  --tile-ink-64: var(--color-ink);
+  --tile-ink-128: var(--color-surface);
+  --tile-ink-256: var(--color-surface);
+  --tile-ink-512: var(--color-surface);
+  --tile-ink-1024: var(--color-surface);
+  --tile-ink-2048: var(--color-surface);
+  --tile-ink-super: var(--color-surface);
+}
