@@ -4,7 +4,7 @@
 
 <footer>
   <div class="footer-inner">
-    <p>© 2026 Junli’s Arcade. A little room to play.</p>
+    <p>© 2026 Junli’s Arcade.</p>
     <a href={resolve('/contact')}>Let’s connect <span aria-hidden="true">↗</span></a>
   </div>
 </footer>

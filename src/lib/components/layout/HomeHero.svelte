@@ -7,8 +7,8 @@
   <div>
     <h1 id="hero-title">Small games.<br /><em>Good breaks.</em></h1>
     <p class="intro">
-      Welcome to Junli’s Arcade. I’m Junli Gong, a computer science graduate student exploring
-      efficient AI systems. This is my collection of little challenges. Take a breath. Try a puzzle.
+      I’m Junli Gong, a computer science master’s student at Northeastern University. Play 2048 or
+      try the web development crossword below.
     </p>
     <div class="hero-actions">
       <a class="button" href={resolve('/2048')}>Play 2048 <span aria-hidden="true">↗</span></a>

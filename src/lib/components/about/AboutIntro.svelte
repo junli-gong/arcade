@@ -14,8 +14,7 @@
       communication-aware distributed inference, and hardware-aware acceleration.
     </p>
     <p class="muted">
-      Junli’s Arcade is my CS 5610 web development portfolio: a small space for games, thoughtful
-      interfaces, and learning by building.
+      Junli’s Arcade is my CS 5610 project, with 2048 and a web development crossword.
     </p>
   </div>
   <figure>

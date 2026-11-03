@@ -14,8 +14,8 @@
     <h2>{won ? 'You made 2048.' : 'Game over.'}</h2>
     <p>
       {won
-        ? 'A little patience adds up. Keep going and see how far you can reach.'
-        : 'There are no moves left. Start a fresh board and try a new approach.'}
+        ? 'Choose Keep playing to continue, or start a new game.'
+        : 'No moves left. Start a new game to play again.'}
     </p>
     <div class="actions">
       {#if won}

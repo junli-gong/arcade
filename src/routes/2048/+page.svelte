@@ -55,7 +55,7 @@
   <title>2048 | Junli’s Arcade</title>
   <meta
     name="description"
-    content="A calm, forest-green 2048. Merge matching tiles with arrow keys or swipe. Save your progress and replay a numbered seed."
+    content="Play 2048 with arrow keys, on-screen buttons or swipes. Progress saves on this device, and numeric seeds let you replay a game."
   />
 </svelte:head>
 
@@ -68,7 +68,7 @@
       <ScoreBoard score={game.score} best={game.best} lastGain={game.lastGain} />
     </div>
     <div class="game-toolbar">
-      <p id="game-instructions">Move. Merge. Make 2048.</p>
+      <p id="game-instructions">Merge matching tiles to reach 2048.</p>
       <button
         class="button"
         onclick={() => {
@@ -95,7 +95,7 @@
 
   <aside class="game-guide" aria-labelledby="how-title">
     <section>
-      <h2 id="how-title">A little patience<br />adds up.</h2>
+      <h2 id="how-title">How to play</h2>
       <p>
         Use the <strong>arrow keys</strong> to slide the board. Two matching tiles become one, and each
         merge adds to your score.
@@ -111,7 +111,7 @@
       </p>
     </section>
     <form class="seed-form" onsubmit={startSeeded}>
-      <label for="game-seed">Play the same board again.</label>
+      <label for="game-seed">Random seed</label>
       <p id="seed-help">
         A seed repeats the starting board and new tiles for the same moves. Leave it blank for a
         random game.
@@ -123,7 +123,7 @@
           inputmode="numeric"
           pattern="[0-9]*"
           bind:value={seedInput}
-          placeholder="Optional number"
+          placeholder="e.g. 42"
           aria-describedby={seedError ? 'seed-help seed-error' : 'seed-help'}
           aria-invalid={!!seedError}
           maxlength="10"
@@ -133,7 +133,7 @@
       {#if seedError}<p class="seed-error" id="seed-error" role="alert">{seedError}</p>{/if}
     </form>
     <details class="rules">
-      <summary>The small print</summary>
+      <summary>Game rules</summary>
       <p>
         New tiles are 2 (90%) or 4 (10%). Each tile merges once per move. A move that leaves the
         board unchanged adds no tile.

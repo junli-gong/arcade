@@ -164,5 +164,5 @@ export class Game2048 {
   }
 }
 
-// One browser session shares a game across route changes. Nothing reads browser APIs during SSR.
+// Keep the same game when navigating between routes.
 export const game2048 = new Game2048();
