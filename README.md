@@ -55,6 +55,7 @@ npm test
 npm run format:check
 npm run build
 BASE_PATH=/arcade npm run build
+BASE_PATH=/arcade npm run preview
 ```
 
 GitHub Pages uses `.github/workflows/deploy.yml` and `build/`. Set the repository Pages source to **GitHub Actions**. The intended URL remains <https://junli-gong.github.io/arcade/>; until release/deployment is verified, that URL may still show Project 1. Project 1’s source is preserved in the local `project1` tag and in the untouched sibling `../../project1` folder.
