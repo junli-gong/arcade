@@ -13,7 +13,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@junli-gong/arcade-core": "^1.1.0"
+    "@junli-gong/arcade-core": "^2.0.0"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.10",

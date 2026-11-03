@@ -1,26 +1,17 @@
 # Junli’s Arcade — Project 2
 
-A Svelte 5 / SvelteKit arcade with 2048 and the four migrated Project 1 pages. The warm neutrals, forest-green tokens, SVG artwork, full-width résumé sections, and crossword content carry forward from Project 1.
+A Svelte 5 / SvelteKit site with 2048, a mini crossword, About and Contact. It retains the design and content from Project 1.
 
 ## Run
 
 Node 22.12 or newer is required (CI uses Node 24).
-
-After the logic package is published:
 
 ```sh
 npm install
 npm run dev
 ```
 
-Before publication, with the sibling `../arcade-core` checkout available:
-
-```sh
-node scripts/bootstrap-local.mjs
-npm run dev
-```
-
-The local bootstrap packs and temporarily installs the sibling package. It does not change the registry version declared in `package.json`, and CI never uses it. A public npm release and a clean registry install are still required before submission. Generate and commit `package-lock.json` with `npm install` after publication.
+`@junli-gong/arcade-core` installs from the npm registry, and `package-lock.json` pins the resolved version. CI installs with `npm ci`.
 
 ## Routes
 
@@ -58,16 +49,15 @@ BASE_PATH=/arcade npm run build
 BASE_PATH=/arcade npm run preview
 ```
 
-GitHub Pages uses `.github/workflows/deploy.yml` and `build/`. Set the repository Pages source to **GitHub Actions**. The intended URL remains <https://junli-gong.github.io/arcade/>; until release/deployment is verified, that URL may still show Project 1. Project 1’s source is preserved in the local `project1` tag and in the untouched sibling `../../project1` folder.
+GitHub Pages uses `.github/workflows/deploy.yml` and `build/`, with the Pages source set to **GitHub Actions**. Deployment target: <https://junli-gong.github.io/arcade/>. Project 2 deployment is pending. Project 1 is available in the local `project1` tag and the `../../project1` folder.
 
 ## Package and credits
 
-- Logic package: `@junli-gong/arcade-core` v1.1.0 (public publication pending; scope needs account confirmation).
-- Intended package repo: <https://github.com/junli-gong/arcade-core>.
+- Logic package: [`@junli-gong/arcade-core`](https://www.npmjs.com/package/@junli-gong/arcade-core) v2.0.0 on npm.
+- Package repo: <https://github.com/junli-gong/arcade-core>.
 - App repo: <https://github.com/junli-gong/arcade>.
 - Framework: [Svelte 5](https://svelte.dev/docs/svelte/overview), [SvelteKit](https://svelte.dev/docs/kit/introduction); build/test tooling is declared in `package.json`.
 - Seed generator: the [Park–Miller minimal standard (1988)](https://www.firstpr.com.au/dsp/rand31/p1192-park.pdf), implemented here with explicit saved state.
 - The original [2048 rules](https://github.com/gabrielecirulli/2048) inform gameplay; no 2048 implementation library is used.
-- OpenAI Codex assisted implementation, migration, tests, SVG/report drafts, and documentation. Project 1’s retained material has its original attribution in the course writeup.
 
 Submission drafts and verification evidence are in `../submission`.
