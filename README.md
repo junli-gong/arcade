@@ -1,63 +1,21 @@
-# Junli’s Arcade — Project 2
+# Junli’s Arcade
 
-A Svelte 5 / SvelteKit site with 2048, a mini crossword, About and Contact. It retains the design and content from Project 1.
+A Svelte 5 / SvelteKit arcade with asynchronous two-player Battleship, 2048, a mini crossword, About and Contact. Project 3 runs on Node with server loads and form actions. The `project2` tag identifies the previous static site.
 
 ## Run
 
-Node 22.12 or newer is required (CI uses Node 24).
+Use Node 22.12 or newer. Install with `npm ci`. Copy `.env.example` to `.env` and set `API_URL` to the Hono service origin. Start the development server with `npm run dev`. The parent Project 3 README describes the standalone two-service preview with MongoDB and the local release tarball.
 
-```sh
-npm install
-npm run dev
-```
+For a production build run `npm run build`, then `npm start` with `API_URL` and `ORIGIN` set. On Render, the Blueprint sets the public origin from `RENDER_EXTERNAL_URL` and takes the API origin from service settings. The API and site run as separate web services.
 
-`@junli-gong/arcade-core` installs from the npm registry, and `package-lock.json` pins the resolved version. CI installs with `npm ci`.
+## Play
 
-## Routes
+- `/games/battleship` lists open rooms, personal games and public results. Sign up at `/register` and log in at `/login` to host or join. Use **Refresh game** to see the other player's turn.
+- `/games/battleship/[id]` shows a player their own fleet, public shot history and sunk ships. Select a square on the opposing board to fire. Use the arrow keys and Enter or Space on a keyboard. A finished game remains readable to guests.
+- `/2048` supports keyboard, swipe, seed replay and local saves. `/game` is the editable mini crossword. `/`, `/about` and `/contact` remain open to visitors.
 
-| Route       | Purpose                                                |
-| ----------- | ------------------------------------------------------ |
-| `/`         | Home, with links to both games                         |
-| `/game/`    | Editable mini crossword, clear and reveal              |
-| `/2048/`    | 2048 with keyboard, mobile controls and touch swipes   |
-| `/about/`   | Education, research, industry, skills and publications |
-| `/contact/` | Email and professional profiles                        |
+## Source and verification
 
-## 2048 behavior
+`src/hooks.server.js` resolves the login session. Only server modules call the Hono API. The browser submits same-origin forms and gets a filtered game from the server load. Both services depend on `@junli-gong/arcade-core` 2.1.0. The original 2048 rules and component structure are retained.
 
-- All movement, spawning and move detection come from `@junli-gong/arcade-core`.
-- Add the values of `move()` results marked `merged` before calling `spawn()`; cumulative score and best remain app state.
-- Invalid moves change nothing. A new game starts with two tiles and retains the best score.
-- Reach 2048 to see Keep playing / New game. No legal moves means game over.
-- Keyed tile IDs preserve sliding identity; CSS transforms animate moves, and Svelte scales new tiles. Reduced motion is respected.
-- Browser storage preserves board, score, best, win acknowledgement, seed and generator position. Corrupt or unavailable storage falls back to a usable fresh game.
-- A numeric seed repeats the same random stream for the same action sequence. New game restarts the active seed; a blank seed starts a random game. Seed 0 maps to 1.
-- Touch swipes and mobile arrow buttons call parent callbacks. Direction keys inside inputs keep their normal editing behavior.
-
-## Source
-
-`src/lib/state/game2048.svelte.js` owns shared runes state and derived status; presentational components accept props and report actions through callbacks. `src/lib/components/` separates layout, crossword, résumé, contact and 2048. Browser APIs are only accessed after mounting, so every route can be prerendered. Links use `$app/paths.resolve` and artwork uses Vite imports for the production base path.
-
-## Check and build
-
-```sh
-npm run check
-npm test
-npm run format:check
-npm run build
-BASE_PATH=/arcade npm run build
-BASE_PATH=/arcade npm run preview
-```
-
-GitHub Pages uses `.github/workflows/deploy.yml` and `build/`, with the Pages source set to **GitHub Actions**. Live site: <https://junli-gong.github.io/arcade/>. Project 1 is preserved in the `project1` tag.
-
-## Package and credits
-
-- Logic package: [`@junli-gong/arcade-core`](https://www.npmjs.com/package/@junli-gong/arcade-core) v2.0.0 on npm.
-- Package repo: <https://github.com/junli-gong/arcade-core>.
-- App repo: <https://github.com/junli-gong/arcade>.
-- Framework: [Svelte 5](https://svelte.dev/docs/svelte/overview), [SvelteKit](https://svelte.dev/docs/kit/introduction); build/test tooling is declared in `package.json`.
-- Seed generator: the [Park–Miller minimal standard (1988)](https://www.firstpr.com.au/dsp/rand31/p1192-park.pdf), implemented here with explicit saved state.
-- The original [2048 rules](https://github.com/gabrielecirulli/2048) inform gameplay; no 2048 implementation library is used.
-
-Submission drafts and verification evidence are in `../submission`.
+Run `npm run check`, `npm test`, `npm run format:check` and `npm run build`. End-to-end checks for Project 3 are in the sibling `submission/qa` directory. The npm rules package and Hono service have their own tests and documentation.

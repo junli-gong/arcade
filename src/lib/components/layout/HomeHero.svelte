@@ -7,11 +7,16 @@
   <div>
     <h1 id="hero-title">Small games.<br /><em>Good breaks.</em></h1>
     <p class="intro">
-      I’m Junli Gong, a computer science master’s student at Northeastern University. Play 2048 or
-      try the web development crossword below.
+      I’m Junli Gong, a computer science master’s student at Northeastern University. Challenge a
+      friend to Battleship, play 2048, or try the web development crossword.
     </p>
     <div class="hero-actions">
-      <a class="button" href={resolve('/2048')}>Play 2048 <span aria-hidden="true">↗</span></a>
+      <a class="button" href={resolve('/games/battleship')}
+        >Play Battleship <span aria-hidden="true">↗</span></a
+      >
+      <a class="button button--secondary" href={resolve('/2048')}
+        >Play 2048 <span aria-hidden="true">↗</span></a
+      >
       <a class="button button--secondary" href={resolve('/game')}
         >Play the mini crossword <span aria-hidden="true">↗</span></a
       >

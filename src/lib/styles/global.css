@@ -237,7 +237,7 @@ summary {
   }
 }
 
-@media (min-width: 52rem) {
+@media (min-width: 64rem) {
   html {
     scroll-padding-bottom: var(--space-6);
   }
@@ -252,4 +252,37 @@ summary {
   *::after {
     transition: none !important;
   }
+}
+
+.route-progress {
+  position: fixed;
+  z-index: 25;
+  top: 0;
+  right: 0;
+  padding: 0.3rem 1rem;
+  border-radius: 0 0 0 0.5rem;
+  background: var(--color-accent);
+  color: white;
+}
+.problem,
+.notice {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid;
+}
+.problem {
+  background: #fae9e2;
+  color: #772f1c;
+}
+.notice {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+button:disabled {
+  cursor: wait;
 }

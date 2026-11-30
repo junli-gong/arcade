@@ -2,10 +2,13 @@
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
 
+  let { user, authUnavailable } = $props();
+  let loggingOut = $state(false);
   const links = [
     { path: '/', label: 'Home' },
     { path: '/game', label: 'Crossword' },
     { path: '/2048', label: '2048' },
+    { path: '/games/battleship', label: 'Battleship' },
     { path: '/about', label: 'About' },
     { path: '/contact', label: 'Contact' }
   ];
@@ -18,15 +21,62 @@
       <li>
         <a
           href={resolve(link.path)}
-          class:current={currentRoute === link.path}
+          class:current={currentRoute === link.path ||
+            (link.label === 'Battleship' && currentRoute?.startsWith('/games/battleship/'))}
           aria-current={currentRoute === link.path ? 'page' : undefined}>{link.label}</a
         >
       </li>
     {/each}
   </ul>
+  <div class="account">
+    {#if authUnavailable}<span role="status">Account unavailable</span>
+    {:else if user}
+      <span class="username" title={user.username}>{user.username}</span>
+      <form method="POST" action={resolve('/logout')} onsubmit={() => (loggingOut = true)}>
+        <button disabled={loggingOut}>{loggingOut ? 'Logging out…' : 'Log out'}</button>
+      </form>
+    {:else}
+      <a href={resolve('/login')} aria-current={currentRoute === '/login' ? 'page' : undefined}
+        >Log in</a
+      >
+      <a
+        href={resolve('/register')}
+        aria-current={currentRoute === '/register' ? 'page' : undefined}>Register</a
+      >
+    {/if}
+  </div>
 </nav>
 
 <style>
+  nav,
+  .account {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .account {
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+  }
+  .account a,
+  .account button {
+    min-width: 0;
+    padding: 0.25rem;
+    min-height: var(--target-size);
+    font: inherit;
+    color: var(--color-accent);
+    background: transparent;
+    border: 0;
+    text-decoration: underline;
+  }
+  .username {
+    display: block;
+    max-width: clamp(4rem, 10vw, 9rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 650;
+  }
   ul {
     position: fixed;
     inset: auto 0 0;
@@ -47,7 +97,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: var(--target-size);
+    min-width: 0;
     min-height: var(--target-size);
     height: 100%;
     padding: var(--space-2) var(--space-1);
@@ -71,7 +121,14 @@
       font-size: var(--text-sm);
     }
   }
-  @media (min-width: 52rem) {
+  @media (min-width: 64rem) {
+    nav {
+      gap: 1rem;
+    }
+    .account {
+      border-left: 1px solid var(--color-line);
+      padding-left: 1rem;
+    }
     ul {
       position: static;
       min-height: auto;

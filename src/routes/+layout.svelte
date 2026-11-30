@@ -1,9 +1,10 @@
 <script>
   import '$lib/styles/global.css';
+  import { navigating } from '$app/state';
   import arcadeIcon from '$lib/assets/arcade.svg';
   import SiteHeader from '$lib/components/layout/SiteHeader.svelte';
   import SiteFooter from '$lib/components/layout/SiteFooter.svelte';
-  let { children } = $props();
+  let { children, data } = $props();
 </script>
 
 <svelte:head>
@@ -12,7 +13,8 @@
 </svelte:head>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<SiteHeader />
+<SiteHeader user={data.user} authUnavailable={data.authUnavailable} />
+{#if navigating.to}<div class="route-progress" role="status">Loading…</div>{/if}
 <main class="page" id="main-content" tabindex="-1">
   {@render children()}
 </main>

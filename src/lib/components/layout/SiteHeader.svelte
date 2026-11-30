@@ -2,6 +2,7 @@
   import { resolve } from '$app/paths';
   import arcadeIcon from '$lib/assets/arcade.svg';
   import SiteNav from './SiteNav.svelte';
+  let { user, authUnavailable } = $props();
 </script>
 
 <header>
@@ -10,7 +11,7 @@
       <img src={arcadeIcon} alt="" width="40" height="40" />
       <span>Junli’s Arcade</span>
     </a>
-    <SiteNav />
+    <SiteNav {user} {authUnavailable} />
   </div>
 </header>
 
