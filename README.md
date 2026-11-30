@@ -4,7 +4,7 @@ A Svelte 5 / SvelteKit arcade with asynchronous two-player Battleship, 2048, a m
 
 ## Run
 
-Use Node 22.12 or newer. Install with `npm ci`. Copy `.env.example` to `.env` and set `API_URL` to the Hono service origin. Start the development server with `npm run dev`. The parent Project 3 README describes the standalone two-service preview with MongoDB and the local release tarball.
+Use Node 22.12 or newer. Run `npm ci`, copy `.env.example` to `.env`, and set `API_URL` to your running Battleship API. Start the site with `npm run dev`. [API setup](https://github.com/junli-gong/arcade-api#run)
 
 For a production build run `npm run build`, then `npm start` with `API_URL` and `ORIGIN` set. On Render, the Blueprint sets the public origin from `RENDER_EXTERNAL_URL` and takes the API origin from service settings. The API and site run as separate web services.
 
@@ -16,6 +16,6 @@ For a production build run `npm run build`, then `npm start` with `API_URL` and 
 
 ## Source and verification
 
-`src/hooks.server.js` resolves the login session. Only server modules call the Hono API. The browser submits same-origin forms and gets a filtered game from the server load. Both services depend on `@junli-gong/arcade-core` 2.1.0. The original 2048 rules and component structure are retained.
+`src/hooks.server.js` reads the session cookie. When a player fires, SvelteKit forwards the square to Hono and returns the board visible to that player. The site and API use the same rules for checking a shot and recognizing a finished game. [Game rules](https://github.com/junli-gong/arcade-core/tree/v2.1.0)
 
-Run `npm run check`, `npm test`, `npm run format:check` and `npm run build`. End-to-end checks for Project 3 are in the sibling `submission/qa` directory. The npm rules package and Hono service have their own tests and documentation.
+Run `npm run check`, `npm test`, `npm run format:check` and `npm run build` before deploying.
