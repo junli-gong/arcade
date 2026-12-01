@@ -2,6 +2,8 @@
 
 A Svelte 5 / SvelteKit arcade with asynchronous two-player Battleship, 2048, a mini crossword, About and Contact. Project 3 runs on Node with server loads and form actions. The `project2` tag identifies the previous static site.
 
+Live site: <https://junli-arcade.onrender.com> (Render free tier; the first visit after a quiet period can take up to a minute while the site and API wake up.)
+
 ## Run
 
 Use Node 22.12 or newer. Run `npm ci`, copy `.env.example` to `.env`, and set `API_URL` to your running Battleship API. Start the site with `npm run dev`. [API setup](https://github.com/junli-gong/arcade-api#run)
