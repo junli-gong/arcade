@@ -1,0 +1,41 @@
+import { env } from '$env/dynamic/private';
+import { timingSafeEqual } from 'node:crypto';
+import { error, redirect } from '@sveltejs/kit';
+import { api, ApiError } from '$lib/server/api.js';
+
+export async function GET({ cookies, url }) {
+  const stored = cookies.get('github_oauth_state');
+  cookies.delete('github_oauth_state', { path: '/login/github' });
+  const returned = url.searchParams.get('state');
+  const code = url.searchParams.get('code');
+  const expected = stored && Buffer.from(stored);
+  const received = returned && Buffer.from(returned);
+  if (
+    !expected ||
+    !received ||
+    expected.length !== received.length ||
+    !timingSafeEqual(expected, received) ||
+    !code ||
+    !env.GITHUB_REDIRECT_URI
+  ) {
+    error(400, 'Invalid GitHub login state. Start again from the login page.');
+  }
+  let token;
+  try {
+    ({ token } = await api('/auth/github', {
+      method: 'POST',
+      body: { code, redirectUri: env.GITHUB_REDIRECT_URI }
+    }));
+  } catch (err) {
+    if (err instanceof ApiError) error(err.status, err.message);
+    throw err;
+  }
+  cookies.set('session', token, {
+    path: '/',
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: url.protocol === 'https:',
+    maxAge: 30 * 24 * 60 * 60
+  });
+  redirect(303, '/games/liars-dice');
+}

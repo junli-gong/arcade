@@ -9,7 +9,7 @@ export class ApiError extends Error {
 }
 
 export async function api(path, { token, method = 'GET', body } = {}) {
-  if (!env.API_URL) throw new ApiError(503, 'Battleship is temporarily unavailable.');
+  if (!env.API_URL) throw new ApiError(503, 'The arcade is temporarily unavailable.');
   const headers = { accept: 'application/json' };
   if (token) headers.authorization = 'Bearer ' + token;
   if (body !== undefined) headers['content-type'] = 'application/json';

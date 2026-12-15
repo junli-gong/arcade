@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: junli-arcade
+    name: junli-arcade4
     runtime: node
     plan: free
-    branch: project3
+    branch: project4
     buildCommand: npm ci --include=dev && npm run build
     startCommand: ORIGIN=$RENDER_EXTERNAL_URL node build
     healthCheckPath: /
@@ -11,4 +11,10 @@ services:
       - key: NODE_VERSION
         value: '24'
       - key: API_URL
+        sync: false
+      - key: PUBLIC_SOCKET_URL
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_REDIRECT_URI
         sync: false

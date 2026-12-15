@@ -9,6 +9,8 @@
     { path: '/game', label: 'Crossword' },
     { path: '/2048', label: '2048' },
     { path: '/games/battleship', label: 'Battleship' },
+    { path: '/games/liars-dice', label: 'Liar’s Dice' },
+    { path: '/high-score', label: 'High Scores' },
     { path: '/about', label: 'About' },
     { path: '/contact', label: 'Contact' }
   ];
@@ -22,7 +24,8 @@
         <a
           href={resolve(link.path)}
           class:current={currentRoute === link.path ||
-            (link.label === 'Battleship' && currentRoute?.startsWith('/games/battleship/'))}
+            (link.label === 'Battleship' && currentRoute?.startsWith('/games/battleship/')) ||
+            (link.label === 'Liar’s Dice' && currentRoute?.startsWith('/games/liars-dice/'))}
           aria-current={currentRoute === link.path ? 'page' : undefined}>{link.label}</a
         >
       </li>
@@ -88,10 +91,13 @@
     list-style: none;
     background: var(--color-surface);
     border-top: var(--line-thin) solid var(--color-line);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
   }
   li {
-    flex: 1 1 0;
+    flex: 0 0 auto;
     min-width: 0;
+    scroll-snap-align: start;
   }
   a {
     display: flex;
@@ -136,6 +142,7 @@
       padding: 0;
       border: 0;
       background: transparent;
+      overflow: visible;
     }
     a {
       padding-inline: var(--space-3);

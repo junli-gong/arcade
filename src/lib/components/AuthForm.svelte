@@ -1,15 +1,15 @@
 <script>
   import { resolve } from '$app/paths';
   import ActionForm from './ActionForm.svelte';
-  let { register = false, form = null, registered = false } = $props();
+  let { register = false, form = null, registered = false, githubEnabled = false } = $props();
 </script>
 
 <div class="auth-panel">
   <h1>{register ? 'Register' : 'Log in'}</h1>
   <p>
     {register
-      ? 'Choose the name other players will see in Battleship.'
-      : 'Log in to join a Battleship game or take your turn.'}
+      ? 'Choose the name other players will see in the arcade.'
+      : 'Log in to join a game or take your turn.'}
   </p>
   {#if registered}<p class="notice" role="status">Your account is ready. Log in to play.</p>{/if}
   {#if form?.message}<p class="problem" role="alert">{form.message}</p>{/if}
@@ -65,6 +65,9 @@
       >
     {/snippet}
   </ActionForm>
+  {#if !register && githubEnabled}
+    <a class="github" href={resolve('/login/github')}>Log in with GitHub</a>
+  {/if}
   {#if register}<a href={resolve('/login')}>Already registered? Log in</a>{:else}<a
       href={resolve('/register')}>Create an account</a
     >{/if}
@@ -103,5 +106,9 @@
   }
   button {
     margin: 1.5rem 0 1rem;
+  }
+  .github {
+    display: inline-block;
+    margin: 0 0 1rem;
   }
 </style>
