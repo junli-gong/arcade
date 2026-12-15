@@ -3,10 +3,10 @@
 </script>
 
 <svelte:head>
-  <title>Battleship, 2048 and mini crossword | Junli’s Arcade</title>
+  <title>Liar’s Dice, Battleship, 2048 and crossword | Junli’s Arcade</title>
   <meta
     name="description"
-    content="A personal arcade by Junli Gong. Play Battleship, 2048 and a web-themed mini crossword, or learn about the person behind the games."
+    content="A personal arcade by Junli Gong. Play live Liar’s Dice with friends, Battleship, 2048 and a web-themed mini crossword."
   />
 </svelte:head>
 

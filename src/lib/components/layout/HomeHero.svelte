@@ -8,10 +8,14 @@
     <h1 id="hero-title">Small games.<br /><em>Good breaks.</em></h1>
     <p class="intro">
       I’m Junli Gong, a computer science master’s student at Northeastern University. Challenge a
-      friend to Battleship, play 2048, or try the web development crossword.
+      friends to live Liar’s Dice, challenge one friend to Battleship, or play 2048 and the web
+      development crossword.
     </p>
     <div class="hero-actions">
-      <a class="button" href={resolve('/games/battleship')}
+      <a class="button" href={resolve('/games/liars-dice')}
+        >Play Liar’s Dice <span aria-hidden="true">↗</span></a
+      >
+      <a class="button button--secondary" href={resolve('/games/battleship')}
         >Play Battleship <span aria-hidden="true">↗</span></a
       >
       <a class="button button--secondary" href={resolve('/2048')}
