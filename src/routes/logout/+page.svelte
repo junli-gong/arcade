@@ -1,5 +1,5 @@
 <script>
-  import ActionForm from '$lib/components/ActionForm.svelte';
+  import ActionForm from '#lib/components/ActionForm.svelte';
   let { form } = $props();
 </script>
 

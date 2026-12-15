@@ -1,12 +1,12 @@
 <script>
   import { onMount } from 'svelte';
-  import { game2048 as game } from '$lib/state/game2048.svelte.js';
-  import Board from '$lib/components/game2048/Board.svelte';
-  import ScoreBoard from '$lib/components/game2048/ScoreBoard.svelte';
-  import ArrowPad from '$lib/components/game2048/ArrowPad.svelte';
-  import GameMessage from '$lib/components/game2048/GameMessage.svelte';
-  import Announcer from '$lib/components/game2048/Announcer.svelte';
-  import '$lib/styles/tiles.css';
+  import { game2048 as game } from '#lib/state/game2048.svelte.js';
+  import Board from '#lib/components/game2048/Board.svelte';
+  import ScoreBoard from '#lib/components/game2048/ScoreBoard.svelte';
+  import ArrowPad from '#lib/components/game2048/ArrowPad.svelte';
+  import GameMessage from '#lib/components/game2048/GameMessage.svelte';
+  import Announcer from '#lib/components/game2048/Announcer.svelte';
+  import '#lib/styles/tiles.css';
 
   let seedInput = $state('');
   let seedError = $state('');

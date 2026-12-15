@@ -1,5 +1,5 @@
 <script>
-  import HomeHero from '$lib/components/layout/HomeHero.svelte';
+  import HomeHero from '#lib/components/layout/HomeHero.svelte';
 </script>
 
 <svelte:head>

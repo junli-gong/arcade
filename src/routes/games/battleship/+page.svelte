@@ -1,8 +1,8 @@
 <script>
   import { resolve } from '$app/paths';
-  import GameList from '$lib/components/battleship/GameList.svelte';
-  import Refresh from '$lib/components/battleship/Refresh.svelte';
-  import ActionForm from '$lib/components/ActionForm.svelte';
+  import GameList from '#lib/components/battleship/GameList.svelte';
+  import Refresh from '#lib/components/battleship/Refresh.svelte';
+  import ActionForm from '#lib/components/ActionForm.svelte';
   let { data, form } = $props();
 </script>
 
@@ -21,13 +21,21 @@
     <ActionForm action="?/create"
       >{#snippet children(pending)}
         <button class="button" disabled={pending}>{pending ? 'Creating…' : 'Create game'}</button>
-      {/snippet}</ActionForm
-    >
-  {:else}<a class="button" href={resolve('/login')}>Log in to play</a>{/if}
+      {/snippet}
+    </ActionForm>
+  {:else}
+    <a class="button" href={resolve('login')}>Log in to play</a>
+  {/if}
 </header>
-{#if form?.message}<p class="problem" role="alert">
-    {form.message} <a data-sveltekit-reload href={resolve('/games/battleship')}>Refresh lobby</a>
-  </p>{/if}
+
+{#if form?.message}
+  <p class="problem" role="alert">
+    {form.message}
+
+    <a data-sveltekit-reload href={resolve('games/battleship')}>Refresh lobby</a>
+  </p>
+{/if}
+
 <div class="lobby">
   <div class="lists">
     {#if data.user}<GameList
@@ -59,7 +67,8 @@
       The creator takes the first turn. Choose one square on your opponent’s board, then wait for
       their move. Refresh the game to see their turn.
     </p>
-    <Refresh href={resolve('/games/battleship')} label="Refresh lobby" />
+
+    <Refresh href={resolve('games/battleship')} label="Refresh lobby" />
   </aside>
 </div>
 

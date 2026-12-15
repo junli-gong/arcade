@@ -1,9 +1,9 @@
 <script>
   import { resolve } from '$app/paths';
   import { isGameComplete } from '@junli-gong/arcade-core';
-  import Refresh from '$lib/components/battleship/Refresh.svelte';
-  import ActionForm from '$lib/components/ActionForm.svelte';
-  import SeaBoard from '$lib/components/battleship/SeaBoard.svelte';
+  import Refresh from '#lib/components/battleship/Refresh.svelte';
+  import ActionForm from '#lib/components/ActionForm.svelte';
+  import SeaBoard from '#lib/components/battleship/SeaBoard.svelte';
   let { data, form } = $props();
   let game = $derived(data.game);
   let spectator = $derived(game.you === null);
@@ -28,17 +28,17 @@
 </script>
 
 <svelte:head><title>Battleship game | Junli’s Arcade</title></svelte:head>
-<a class="back" href={resolve('/games/battleship')}>← Battleship lobby</a>
+<a class="back" href={resolve('games/battleship')}>← Battleship lobby</a>
 <h1>{game.players.join(' vs. ')}</h1>
 <div class="turn">
   <div role="status" aria-live="polite" aria-atomic="true">
     <strong>{message}</strong>
     {#if last}
-      <span
-        >{game.players[last.by]} called {'ABCDEFGHIJ'[last.x]}{last.y + 1} — {last.result}{last.sunk
+      <span>
+        {game.players[last.by]} called {'ABCDEFGHIJ'[last.x]}{last.y + 1} — {last.result}{last.sunk
           ? ', ' + last.sunk + ' sunk'
-          : ''}.</span
-      >
+          : ''}.
+      </span>
     {/if}
   </div>
   {#if game.status !== 'finished'}
@@ -68,12 +68,15 @@
   </p>
   <div class="boards">
     {#if canFire}
-      <ActionForm action="?/shoot"
-        >{#snippet children(pending)}
+      <ActionForm action="?/shoot">
+        {#snippet children(pending)}
           <SeaBoard board={game.boards[target]} title="Opponent’s waters" interactive {pending} />
-          {#if pending}<p role="status">Recording shot…</p>{/if}
-        {/snippet}</ActionForm
-      >
+
+          {#if pending}
+            <p role="status">Recording shot…</p>
+          {/if}
+        {/snippet}
+      </ActionForm>
     {:else if game.status !== 'waiting'}
       <SeaBoard
         board={game.boards[target]}

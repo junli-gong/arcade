@@ -1,5 +1,5 @@
 <script>
-  import AuthForm from '$lib/components/AuthForm.svelte';
+  import AuthForm from '#lib/components/AuthForm.svelte';
   let { data, form } = $props();
 </script>
 

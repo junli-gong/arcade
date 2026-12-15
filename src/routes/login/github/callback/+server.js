@@ -1,8 +1,8 @@
-import { env } from '$env/dynamic/private';
+import { GITHUB_REDIRECT_URI } from '$app/env/private';
 import { timingSafeEqual } from 'node:crypto';
 import { error, redirect } from '@sveltejs/kit';
-import { api, ApiError } from '$lib/server/api.js';
-import { loginTarget } from '$lib/server/login-target.js';
+import { api, ApiError } from '#lib/server/api.js';
+import { loginTarget } from '#lib/server/login-target.js';
 
 export async function GET({ cookies, url }) {
   const stored = cookies.get('github_oauth_state');
@@ -13,13 +13,14 @@ export async function GET({ cookies, url }) {
   const code = url.searchParams.get('code');
   const expected = stored && Buffer.from(stored);
   const received = returned && Buffer.from(returned);
+
   if (
     !expected ||
     !received ||
     expected.length !== received.length ||
     !timingSafeEqual(expected, received) ||
     !code ||
-    !env.GITHUB_REDIRECT_URI
+    !GITHUB_REDIRECT_URI
   ) {
     error(400, 'Invalid GitHub login state. Start again from the login page.');
   }
@@ -27,7 +28,7 @@ export async function GET({ cookies, url }) {
   try {
     ({ token } = await api('/auth/github', {
       method: 'POST',
-      body: { code, redirectUri: env.GITHUB_REDIRECT_URI }
+      body: { code, redirectUri: GITHUB_REDIRECT_URI }
     }));
   } catch (err) {
     if (err instanceof ApiError) error(err.status, err.message);

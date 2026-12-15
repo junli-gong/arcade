@@ -1,5 +1,5 @@
 <script>
-  import avatar from '$lib/assets/avatar.svg';
+  import avatar from '#lib/assets/avatar.svg';
 </script>
 
 <section class="about-intro" aria-labelledby="about-title">

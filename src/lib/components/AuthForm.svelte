@@ -73,11 +73,14 @@
     {/snippet}
   </ActionForm>
   {#if !register && githubEnabled}
-    <a class="github" href={resolve('/login/github') + nextQuery}>Log in with GitHub</a>
+    <a class="github" href={resolve('login/github') + nextQuery}>Log in with GitHub</a>
   {/if}
-  {#if register}<a href={resolve('/login') + nextQuery}>Already registered? Log in</a>{:else}<a
-      href={resolve('/register') + nextQuery}>Create an account</a
-    >{/if}
+
+  {#if register}
+    <a href={resolve('login') + nextQuery}>Already registered? Log in</a>
+  {:else}
+    <a href={resolve('register') + nextQuery}>Create an account</a>
+  {/if}
 </div>
 
 <style>

@@ -35,16 +35,17 @@
     {#if authUnavailable}<span role="status">Account unavailable</span>
     {:else if user}
       <span class="username" title={user.username}>{user.username}</span>
-      <form method="POST" action={resolve('/logout')} onsubmit={() => (loggingOut = true)}>
+
+      <form method="POST" action={resolve('logout')} onsubmit={() => (loggingOut = true)}>
         <button disabled={loggingOut}>{loggingOut ? 'Logging out…' : 'Log out'}</button>
       </form>
     {:else}
-      <a href={resolve('/login')} aria-current={currentRoute === '/login' ? 'page' : undefined}
+      <a href={resolve('login')} aria-current={currentRoute === '/login' ? 'page' : undefined}
         >Log in</a
       >
-      <a
-        href={resolve('/register')}
-        aria-current={currentRoute === '/register' ? 'page' : undefined}>Register</a
+
+      <a href={resolve('register')} aria-current={currentRoute === '/register' ? 'page' : undefined}
+        >Register</a
       >
     {/if}
   </div>

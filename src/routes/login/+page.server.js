@@ -1,14 +1,14 @@
 import { redirect } from '@sveltejs/kit';
-import { api, formError } from '$lib/server/api.js';
-import { env } from '$env/dynamic/private';
-import { loginTarget } from '$lib/server/login-target.js';
+import { api, formError } from '#lib/server/api.js';
+import { GITHUB_CLIENT_ID, GITHUB_REDIRECT_URI } from '$app/env/private';
+import { loginTarget } from '#lib/server/login-target.js';
 
 export function load({ locals, url }) {
   const next = loginTarget(url.searchParams.get('next'));
   if (locals.user) redirect(303, next);
   return {
     registered: url.searchParams.get('registered') === '1',
-    githubEnabled: Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_REDIRECT_URI),
+    githubEnabled: Boolean(GITHUB_CLIENT_ID && GITHUB_REDIRECT_URI),
     next
   };
 }

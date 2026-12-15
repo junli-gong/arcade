@@ -1,5 +1,5 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { api, loadApi, formError } from '$lib/server/api.js';
+import { api, loadApi, formError } from '#lib/server/api.js';
 
 function gamePath(id) {
   if (!/^[a-f\d]{24}$/i.test(id)) error(400, 'Invalid game ID.');

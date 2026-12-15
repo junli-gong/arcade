@@ -8,7 +8,7 @@
     downClues,
     acrossAnswers,
     downAnswers
-  } from '$lib/data/crossword.js';
+  } from '#lib/data/crossword.js';
   let letters = $state({});
   let revealed = $state(false);
   function setLetter(id, value) {

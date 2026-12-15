@@ -4,7 +4,7 @@ This SvelteKit arcade contains Crossword, 2048, Battleship, and Project 4's live
 
 ## Run locally
 
-Use Node 22.12 or newer. Run `npm ci`, copy `.env.example` to `.env`, and set `API_URL` to the Hono API and `PUBLIC_SOCKET_URL` to its `/ws` endpoint (`ws://` locally, `wss://` in production). Run `npm run dev`. For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_REDIRECT_URI` for a development OAuth app whose callback is `http://127.0.0.1:5174/login/github/callback`. The API holds the client secret.
+Use Node 22.17 or newer. Run `npm ci`, copy `.env.example` to `.env`, and set `API_URL` to the Hono API and `PUBLIC_SOCKET_URL` to its `/ws` endpoint (`ws://` locally, `wss://` in production). Run `npm run dev`. For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_REDIRECT_URI` for a development OAuth app whose callback is `http://127.0.0.1:5174/login/github/callback`. The API holds the client secret.
 
 From the parent `project4` directory, `node scripts/preview.mjs` starts a local MongoDB, API, and built site at `http://127.0.0.1:5174`. `node scripts/demo-accounts.mjs` creates three local players and writes credentials to a gitignored `.local` file. The preview has no GitHub OAuth credentials until configured.
 

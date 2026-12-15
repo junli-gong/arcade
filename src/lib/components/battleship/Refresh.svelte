@@ -8,10 +8,9 @@
     pending = true;
     try {
       await goto(href, {
-        invalidateAll: true,
-        replaceState: true,
-        noScroll: true,
-        keepFocus: true
+        refreshAll: true,
+        replace: true,
+        reset: false
       });
     } finally {
       pending = false;

@@ -1,7 +1,7 @@
 <script>
-  import ContactLink from '$lib/components/contact/ContactLink.svelte';
-  import ContactNote from '$lib/components/contact/ContactNote.svelte';
-  import { contacts } from '$lib/data/contacts.js';
+  import ContactLink from '#lib/components/contact/ContactLink.svelte';
+  import ContactNote from '#lib/components/contact/ContactNote.svelte';
+  import { contacts } from '#lib/data/contacts.js';
 </script>
 
 <svelte:head>

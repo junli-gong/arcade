@@ -1,5 +1,5 @@
 import { redirect, fail } from '@sveltejs/kit';
-import { api, loadApi, formError } from '$lib/server/api.js';
+import { api, loadApi, formError } from '#lib/server/api.js';
 
 export async function load({ cookies }) {
   return { lobby: await loadApi('/games', cookies) };

@@ -1,6 +1,6 @@
 <script>
   import { resolve } from '$app/paths';
-  import arcadeIcon from '$lib/assets/arcade.svg';
+  import arcadeIcon from '#lib/assets/arcade.svg';
   import SiteNav from './SiteNav.svelte';
   let { user, authUnavailable } = $props();
 </script>

@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { API_URL } from '$app/env/private';
 import { error, fail } from '@sveltejs/kit';
 
 export class ApiError extends Error {
@@ -9,13 +9,13 @@ export class ApiError extends Error {
 }
 
 export async function api(path, { token, method = 'GET', body } = {}) {
-  if (!env.API_URL) throw new ApiError(503, 'The arcade is temporarily unavailable.');
+  if (!API_URL) throw new ApiError(503, 'The arcade is temporarily unavailable.');
   const headers = { accept: 'application/json' };
   if (token) headers.authorization = 'Bearer ' + token;
   if (body !== undefined) headers['content-type'] = 'application/json';
   let response, data;
   try {
-    response = await fetch(new URL('/api' + path, env.API_URL), {
+    response = await fetch(new URL('/api' + path, API_URL), {
       method,
       headers,
       body: JSON.stringify(body),

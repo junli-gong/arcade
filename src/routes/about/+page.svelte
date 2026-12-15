@@ -1,10 +1,10 @@
 <script>
-  import AboutIntro from '$lib/components/about/AboutIntro.svelte';
-  import AboutCard from '$lib/components/about/AboutCard.svelte';
-  import ResumeEntry from '$lib/components/about/ResumeEntry.svelte';
-  import SkillsList from '$lib/components/about/SkillsList.svelte';
-  import PublicationList from '$lib/components/about/PublicationList.svelte';
-  import { education, research, industry, skills, publications } from '$lib/data/profile.js';
+  import AboutIntro from '#lib/components/about/AboutIntro.svelte';
+  import AboutCard from '#lib/components/about/AboutCard.svelte';
+  import ResumeEntry from '#lib/components/about/ResumeEntry.svelte';
+  import SkillsList from '#lib/components/about/SkillsList.svelte';
+  import PublicationList from '#lib/components/about/PublicationList.svelte';
+  import { education, research, industry, skills, publications } from '#lib/data/profile.js';
 </script>
 
 <svelte:head>

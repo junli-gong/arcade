@@ -1,4 +1,4 @@
-import { api, ApiError } from '$lib/server/api.js';
+import { api, ApiError } from '#lib/server/api.js';
 
 export async function handle({ event, resolve }) {
   event.locals.user = null;

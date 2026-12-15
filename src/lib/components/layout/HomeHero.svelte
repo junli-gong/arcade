@@ -1,6 +1,6 @@
 <script>
   import { resolve } from '$app/paths';
-  import arcadeBoard from '$lib/assets/arcade-board.svg';
+  import arcadeBoard from '#lib/assets/arcade-board.svg';
 </script>
 
 <section class="hero" aria-labelledby="hero-title">
@@ -12,18 +12,22 @@
       development crossword.
     </p>
     <div class="hero-actions">
-      <a class="button" href={resolve('/games/liars-dice')}
+      <a class="button" href={resolve('games/liars-dice')}
         >Play Liar’s Dice <span aria-hidden="true">↗</span></a
       >
-      <a class="button button--secondary" href={resolve('/games/battleship')}
+
+      <a class="button button--secondary" href={resolve('games/battleship')}
         >Play Battleship <span aria-hidden="true">↗</span></a
       >
-      <a class="button button--secondary" href={resolve('/2048')}
+
+      <a class="button button--secondary" href={resolve('2048')}
         >Play 2048 <span aria-hidden="true">↗</span></a
       >
-      <a class="button button--secondary" href={resolve('/game')}
-        >Play the mini crossword <span aria-hidden="true">↗</span></a
-      >
+
+      <a class="button button--secondary" href={resolve('game')}>
+        Play the mini crossword
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
   <figure>

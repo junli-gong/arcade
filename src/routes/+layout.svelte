@@ -1,9 +1,9 @@
 <script>
-  import '$lib/styles/global.css';
+  import '#lib/styles/global.css';
   import { navigating } from '$app/state';
-  import arcadeIcon from '$lib/assets/arcade.svg';
-  import SiteHeader from '$lib/components/layout/SiteHeader.svelte';
-  import SiteFooter from '$lib/components/layout/SiteFooter.svelte';
+  import arcadeIcon from '#lib/assets/arcade.svg';
+  import SiteHeader from '#lib/components/layout/SiteHeader.svelte';
+  import SiteFooter from '#lib/components/layout/SiteFooter.svelte';
   let { children, data } = $props();
 </script>
 

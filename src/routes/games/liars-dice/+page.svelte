@@ -1,6 +1,6 @@
 <script>
   import { resolve } from '$app/paths';
-  import ActionForm from '$lib/components/ActionForm.svelte';
+  import ActionForm from '#lib/components/ActionForm.svelte';
   let { data, form } = $props();
   let groups = $derived([
     ...(data.user ? [{ title: 'Your rooms', games: data.lobby.mine }] : []),
@@ -26,7 +26,7 @@
       {/snippet}
     </ActionForm>
   {:else}
-    <a class="button" href={resolve('/login') + '?next=%2Fgames%2Fliars-dice'}>Log in to play</a>
+    <a class="button" href={resolve('login') + '?next=%2Fgames%2Fliars-dice'}>Log in to play</a>
   {/if}
 </header>
 

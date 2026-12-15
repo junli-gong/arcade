@@ -1,5 +1,5 @@
 <script>
-  import Crossword from '$lib/components/crossword/Crossword.svelte';
+  import Crossword from '#lib/components/crossword/Crossword.svelte';
 </script>
 
 <svelte:head>

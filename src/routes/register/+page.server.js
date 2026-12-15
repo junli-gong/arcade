@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import { api, formError } from '$lib/server/api.js';
-import { loginTarget } from '$lib/server/login-target.js';
+import { api, formError } from '#lib/server/api.js';
+import { loginTarget } from '#lib/server/login-target.js';
 
 export function load({ locals, url }) {
   const next = loginTarget(url.searchParams.get('next'));

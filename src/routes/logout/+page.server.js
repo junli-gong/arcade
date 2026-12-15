@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { api, ApiError, formError } from '$lib/server/api.js';
+import { api, ApiError, formError } from '#lib/server/api.js';
 
 export const actions = {
   default: async ({ cookies }) => {

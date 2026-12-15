@@ -22,15 +22,20 @@
               <ActionForm action="?/join"
                 >{#snippet children(pending)}
                   <input type="hidden" name="id" value={game.id} />
+
                   <button class="button button--secondary" disabled={pending}
                     >{pending ? 'Joining…' : 'Join game'}</button
                   >
-                {/snippet}</ActionForm
-              >
-            {:else}<a href={resolve('/login')}>Log in to join</a>{/if}
-          {:else}<a href={room(game.id)}
-              >{game.status === 'finished' ? 'View result' : 'Open game'}</a
-            >{/if}
+                {/snippet}
+              </ActionForm>
+            {:else}
+              <a href={resolve('login')}>Log in to join</a>
+            {/if}
+          {:else}
+            <a href={room(game.id)}>
+              {game.status === 'finished' ? 'View result' : 'Open game'}
+            </a>
+          {/if}
         </li>
       {/each}
     </ul>

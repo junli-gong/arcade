@@ -1,13 +1,13 @@
 <script>
   import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
-  import ActionForm from '$lib/components/ActionForm.svelte';
-  import Announcer from '$lib/components/game2048/Announcer.svelte';
-  import Die from '$lib/components/dice/Die.svelte';
-  import PlayerList from '$lib/components/dice/PlayerList.svelte';
-  import BidForm from '$lib/components/dice/BidForm.svelte';
-  import RevealPanel from '$lib/components/dice/RevealPanel.svelte';
-  import { LiveRoom } from '$lib/realtime/LiveRoom.svelte.js';
+  import ActionForm from '#lib/components/ActionForm.svelte';
+  import Announcer from '#lib/components/game2048/Announcer.svelte';
+  import Die from '#lib/components/dice/Die.svelte';
+  import PlayerList from '#lib/components/dice/PlayerList.svelte';
+  import BidForm from '#lib/components/dice/BidForm.svelte';
+  import RevealPanel from '#lib/components/dice/RevealPanel.svelte';
+  import { LiveRoom } from '#lib/realtime/LiveRoom.svelte.js';
 
   let { data, form } = $props();
   let room = $state(null);
@@ -37,12 +37,22 @@
 </script>
 
 <svelte:head><title>Liar’s Dice room | Junli’s Arcade</title></svelte:head>
-<a href={resolve('/games/liars-dice')}>← Liar’s Dice lobby</a>
+<a href={resolve('games/liars-dice')}>← Liar’s Dice lobby</a>
 <h1>Liar’s Dice</h1>
-<p class="room-link">Room link <code>/games/liars-dice/{data.game.id}</code></p>
 
-{#if form?.message}<p class="problem" role="alert">{form.message}</p>{/if}
-{#if room?.problem}<p class="problem" role="alert">{room.problem}</p>{/if}
+<p class="room-link">
+  Room link
+  <code>/games/liars-dice/{data.game.id}</code>
+</p>
+
+{#if form?.message}
+  <p class="problem" role="alert">{form.message}</p>
+{/if}
+
+{#if room?.problem}
+  <p class="problem" role="alert">{room.problem}</p>
+{/if}
+
 {#if member}
   <p class="connection" role="status">
     {room?.status === 'open'
@@ -54,10 +64,10 @@
           : 'Waking the game server and connecting…'}
     {#if room?.status === 'login'}
       <a
-        href={resolve('/login') +
-          '?next=' +
-          encodeURIComponent('/games/liars-dice/' + data.game.id)}>Log in</a
-      >{/if}
+        href={resolve('login') + '?next=' + encodeURIComponent('/games/liars-dice/' + data.game.id)}
+        >Log in</a
+      >
+    {/if}
   </p>
 {:else if game.status === 'waiting' && data.user}
   <ActionForm action="?/join">
@@ -67,9 +77,11 @@
   </ActionForm>
 {:else if game.status === 'waiting'}
   <p>
-    <a href={resolve('/login') + '?next=' + encodeURIComponent('/games/liars-dice/' + data.game.id)}
+    <a href={resolve('login') + '?next=' + encodeURIComponent('/games/liars-dice/' + data.game.id)}
       >Log in</a
-    > to join this room.
+    >
+
+    to join this room.
   </p>
 {:else if game.status === 'active'}
   <p>This game has already started. New players cannot join.</p>
@@ -114,12 +126,19 @@
         {#if member}
           <h3>Your dice</h3>
           <div class="dice">
-            {#each game.yourDice ?? [] as face}<Die {face} />{/each}
-            {#if !game.yourDice?.length}<span>Waiting for your private dice…</span>{/if}
+            {#each game.yourDice ?? [] as face}
+              <Die {face} />
+            {/each}
+
+            {#if !game.yourDice?.length}
+              <span>Waiting for your private dice…</span>
+            {/if}
           </div>
         {/if}
       </section>
-      {#if member}<BidForm
+
+      {#if member}
+        <BidForm
           {game}
           {canAct}
           onBid={(bid) => room?.send('bid', bid)}
@@ -129,7 +148,7 @@
       <section class="panel">
         <h2>Game over</h2>
         <p>{winner?.username ?? 'A player'} won the game.</p>
-        <a class="button" href={resolve('/games/liars-dice')}>Back to lobby</a>
+        <a class="button" href={resolve('games/liars-dice')}>Back to lobby</a>
       </section>
     {/if}
     {#if game.lastReveal}<RevealPanel reveal={game.lastReveal} />{/if}
