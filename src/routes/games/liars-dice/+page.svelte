@@ -26,7 +26,7 @@
       {/snippet}
     </ActionForm>
   {:else}
-    <a class="button" href={resolve('/login')}>Log in to play</a>
+    <a class="button" href={resolve('/login') + '?next=%2Fgames%2Fliars-dice'}>Log in to play</a>
   {/if}
 </header>
 

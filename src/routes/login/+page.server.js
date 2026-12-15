@@ -1,12 +1,15 @@
 import { redirect } from '@sveltejs/kit';
 import { api, formError } from '$lib/server/api.js';
 import { env } from '$env/dynamic/private';
+import { loginTarget } from '$lib/server/login-target.js';
 
 export function load({ locals, url }) {
-  if (locals.user) redirect(303, '/games/battleship');
+  const next = loginTarget(url.searchParams.get('next'));
+  if (locals.user) redirect(303, next);
   return {
     registered: url.searchParams.get('registered') === '1',
-    githubEnabled: Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_REDIRECT_URI)
+    githubEnabled: Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_REDIRECT_URI),
+    next
   };
 }
 
@@ -29,6 +32,6 @@ export const actions = {
     } catch (err) {
       return formError(err, { email });
     }
-    redirect(303, '/games/battleship');
+    redirect(303, loginTarget(url.searchParams.get('next')));
   }
 };

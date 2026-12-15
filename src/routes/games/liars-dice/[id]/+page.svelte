@@ -53,7 +53,11 @@
           ? 'Connection lost. Reconnecting…'
           : 'Waking the game server and connecting…'}
     {#if room?.status === 'login'}
-      <a href={resolve('/login')}>Log in</a>{/if}
+      <a
+        href={resolve('/login') +
+          '?next=' +
+          encodeURIComponent('/games/liars-dice/' + data.game.id)}>Log in</a
+      >{/if}
   </p>
 {:else if game.status === 'waiting' && data.user}
   <ActionForm action="?/join">
@@ -62,7 +66,11 @@
     {/snippet}
   </ActionForm>
 {:else if game.status === 'waiting'}
-  <p><a href={resolve('/login')}>Log in</a> to join this room.</p>
+  <p>
+    <a href={resolve('/login') + '?next=' + encodeURIComponent('/games/liars-dice/' + data.game.id)}
+      >Log in</a
+    > to join this room.
+  </p>
 {:else if game.status === 'active'}
   <p>This game has already started. New players cannot join.</p>
 {/if}

@@ -4,4 +4,4 @@
 </script>
 
 <svelte:head><title>Log in | Junli’s Arcade</title></svelte:head>
-<AuthForm {form} registered={data.registered} githubEnabled={data.githubEnabled} />
+<AuthForm {form} registered={data.registered} githubEnabled={data.githubEnabled} next={data.next} />

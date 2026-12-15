@@ -1,7 +1,14 @@
 <script>
   import { resolve } from '$app/paths';
   import ActionForm from './ActionForm.svelte';
-  let { register = false, form = null, registered = false, githubEnabled = false } = $props();
+  let {
+    register = false,
+    form = null,
+    registered = false,
+    githubEnabled = false,
+    next = '/games/battleship'
+  } = $props();
+  let nextQuery = $derived('?next=' + encodeURIComponent(next));
 </script>
 
 <div class="auth-panel">
@@ -66,10 +73,10 @@
     {/snippet}
   </ActionForm>
   {#if !register && githubEnabled}
-    <a class="github" href={resolve('/login/github')}>Log in with GitHub</a>
+    <a class="github" href={resolve('/login/github') + nextQuery}>Log in with GitHub</a>
   {/if}
-  {#if register}<a href={resolve('/login')}>Already registered? Log in</a>{:else}<a
-      href={resolve('/register')}>Create an account</a
+  {#if register}<a href={resolve('/login') + nextQuery}>Already registered? Log in</a>{:else}<a
+      href={resolve('/register') + nextQuery}>Create an account</a
     >{/if}
 </div>
 

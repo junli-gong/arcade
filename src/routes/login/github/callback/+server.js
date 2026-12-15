@@ -2,10 +2,13 @@ import { env } from '$env/dynamic/private';
 import { timingSafeEqual } from 'node:crypto';
 import { error, redirect } from '@sveltejs/kit';
 import { api, ApiError } from '$lib/server/api.js';
+import { loginTarget } from '$lib/server/login-target.js';
 
 export async function GET({ cookies, url }) {
   const stored = cookies.get('github_oauth_state');
+  const next = loginTarget(cookies.get('github_oauth_next'), '/games/liars-dice');
   cookies.delete('github_oauth_state', { path: '/login/github' });
+  cookies.delete('github_oauth_next', { path: '/login/github' });
   const returned = url.searchParams.get('state');
   const code = url.searchParams.get('code');
   const expected = stored && Buffer.from(stored);
@@ -37,5 +40,5 @@ export async function GET({ cookies, url }) {
     secure: url.protocol === 'https:',
     maxAge: 30 * 24 * 60 * 60
   });
-  redirect(303, '/games/liars-dice');
+  redirect(303, next);
 }

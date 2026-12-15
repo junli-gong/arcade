@@ -1,6 +1,7 @@
 import { env } from '$env/dynamic/private';
 import { randomBytes } from 'node:crypto';
 import { error, redirect } from '@sveltejs/kit';
+import { loginTarget } from '$lib/server/login-target.js';
 
 export function GET({ cookies, url }) {
   if (!env.GITHUB_CLIENT_ID || !env.GITHUB_REDIRECT_URI) {
@@ -8,6 +9,13 @@ export function GET({ cookies, url }) {
   }
   const state = randomBytes(32).toString('base64url');
   cookies.set('github_oauth_state', state, {
+    path: '/login/github',
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: url.protocol === 'https:',
+    maxAge: 600
+  });
+  cookies.set('github_oauth_next', loginTarget(url.searchParams.get('next'), '/games/liars-dice'), {
     path: '/login/github',
     httpOnly: true,
     sameSite: 'lax',
