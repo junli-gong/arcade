@@ -2,6 +2,8 @@
 
 This SvelteKit arcade contains Crossword, 2048, Battleship, and Project 4's live Liar’s Dice. The `project4` branch adds multiplayer rooms and GitHub sign-in. The site and API use the same published `@junli-gong/arcade-core` rules package.
 
+Live site: <https://junli-arcade4.onrender.com/games/liars-dice> · Live API: <https://junli-arcade4-api.onrender.com>
+
 ## Run locally
 
 Use Node 22.17 or newer. Run `npm ci`, copy `.env.example` to `.env`, and set `API_URL` to the Hono API and `PUBLIC_SOCKET_URL` to its `/ws` endpoint (`ws://` locally, `wss://` in production). Run `npm run dev`. For GitHub sign-in, set `GITHUB_CLIENT_ID` and `GITHUB_REDIRECT_URI` for a development OAuth app whose callback is `http://127.0.0.1:5174/login/github/callback`. The API holds the client secret.
